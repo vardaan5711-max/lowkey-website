@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOWKEY – Anonymous Campus Chatbot</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #0f172a;
+    color: #f1f5f9;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: #111827;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-weight: 700;
+    font-size: 22px;
+    color: #38bdf8;
+}
+
+nav a {
+    margin: 0 12px;
+    text-decoration: none;
+    color: #cbd5e1;
+    font-weight: 400;
+}
+
+nav a:hover {
+    color: #38bdf8;
+}
+
+.language-select {
+    background: #1e293b;
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 5px;
+}
+
+.hero {
+    text-align: center;
+    padding: 100px 20px;
+    background: linear-gradient(135deg, #1e3a8a, #0f172a);
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 30px;
+    color: #cbd5e1;
+}
+
+.btn {
+    padding: 12px 25px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    margin: 5px;
+    font-weight: 600;
+}
+
+.primary {
+    background: #38bdf8;
+    color: #0f172a;
+}
+
+.secondary {
+    background: transparent;
+    border: 1px solid #38bdf8;
+    color: #38bdf8;
+}
+
+section {
+    padding: 70px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 30px;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: #1e293b;
+    padding: 25px;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    background: #334155;
+}
+
+.compare-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.compare-table th, .compare-table td {
+    border: 1px solid #334155;
+    padding: 12px;
+    text-align: center;
+}
+
+.compare-table th {
+    background: #1e293b;
+}
+
+.login-box {
+    max-width: 400px;
+    margin: auto;
+    background: #1e293b;
+    padding: 30px;
+    border-radius: 10px;
+}
+
+.login-box input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 5px;
+    border: none;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #111827;
+    margin-top: 40px;
+    color: #94a3b8;
+}
+
+.chatbot {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #38bdf8;
+    color: #0f172a;
+    padding: 15px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.chat-window {
+    display: none;
+    position: fixed;
+    bottom: 80px;
+    right: 20px;
+    width: 300px;
+    background: #1e293b;
+    border-radius: 10px;
+    padding: 15px;
+}
+
+.chat-window input {
+    width: 100%;
+    padding: 8px;
+    margin-top: 10px;
+}
+
+@media(max-width: 768px) {
+    nav {
+        display: none;
+    }
+}
+
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">LOWKEY</div>
+    <nav>
+        <a href="#features">Features</a>
+        <a href="#compare">Compare</a>
+        <a href="#login">Login</a>
+        <a href="#credits">Credits</a>
+    </nav>
+    <select class="language-select" onchange="changeLanguage(this.value)">
+        <option value="en">English</option>
+        <option value="hi">Hindi</option>
+    </select>
+</header>
+
+<div class="hero">
+    <h1 id="hero-title">A Safe Space to Speak Freely</h1>
+    <p id="hero-sub">Campus Verified. Truly Anonymous. AI Protected.</p>
+    <button class="btn primary">Get Started</button>
+    <button class="btn secondary">Explore Features</button>
+</div>
+
+<section id="features">
+    <h2 class="section-title">Core Features</h2>
+    <div class="features">
+        <div class="card">🔐 Zero-Knowledge Authentication</div>
+        <div class="card">🤖 AI Toxicity Detection</div>
+        <div class="card">💬 Real-Time Anonymous Chat</div>
+        <div class="card">⏳ Auto-Delete Messaging</div>
+        <div class="card">🏫 Campus-Only Access</div>
+        <div class="card">🧠 Smart Peer Matching</div>
+    </div>
+</section>
+
+<section id="compare">
+    <h2 class="section-title">Compare LOWKEY</h2>
+    <table class="compare-table">
+        <tr>
+            <th>Feature</th>
+            <th>LOWKEY</th>
+            <th>NGL</th>
+            <th>YikYak</th>
+        </tr>
+        <tr>
+            <td>Campus Verification</td>
+            <td>✅</td>
+            <td>❌</td>
+            <td>❌</td>
+        </tr>
+        <tr>
+            <td>AI Moderation</td>
+            <td>✅</td>
+            <td>❌</td>
+            <td>⚠️</td>
+        </tr>
+        <tr>
+            <td>Ephemeral Messaging</td>
+            <td>✅</td>
+            <td>❌</td>
+            <td>❌</td>
+        </tr>
+    </table>
+</section>
+
+<section id="login">
+    <h2 class="section-title">Optional Campus Login</h2>
+    <div class="login-box">
+        <input type="email" placeholder="College Email">
+        <input type="password" placeholder="Password">
+        <button class="btn primary" style="width:100%">Login</button>
+    </div>
+</section>
+
+<section id="credits">
+    <h2 class="section-title">Project Credits</h2>
+    <p style="text-align:center">
+        Developed by: Aashi Garg, Kriti Baxi, Mahak Agarwal, Roshni Singh<br>
+        Under Guidance: Prof. Bhavika Rajora<br>
+        BMS Institute of Technology & Management
+    </p>
+</section>
+
+<footer>
+    © 2026 LOWKEY – Anonymous Campus Platform
+</footer>
+
+<div class="chatbot" onclick="toggleChat()">💬</div>
+
+<div class="chat-window" id="chatWindow">
+    <h4>AI Support</h4>
+    <p id="botResponse">Hi! How can I help you?</p>
+    <input type="text" placeholder="Type here..." onkeypress="handleChat(event)">
+</div>
+
+<script>
+
+function changeLanguage(lang) {
+    if(lang === "hi") {
+        document.getElementById("hero-title").innerText = "अपनी बात खुलकर कहें";
+        document.getElementById("hero-sub").innerText = "कैंपस सत्यापित। पूरी तरह गुमनाम। AI सुरक्षित।";
+    } else {
+        document.getElementById("hero-title").innerText = "A Safe Space to Speak Freely";
+        document.getElementById("hero-sub").innerText = "Campus Verified. Truly Anonymous. AI Protected.";
+    }
+}
+
+function toggleChat() {
+    const chat = document.getElementById("chatWindow");
+    chat.style.display = chat.style.display === "block" ? "none" : "block";
+}
+
+function handleChat(e) {
+    if(e.key === "Enter") {
+        const input = e.target.value.toLowerCase();
+        let response = "I’m here to help.";
+
+        if(input.includes("stress")) {
+            response = "You can join the Exam Support Room or talk to a peer listener.";
+        }
+        if(input.includes("report")) {
+            response = "You can report abuse anonymously from the chat room settings.";
+        }
+
+        document.getElementById("botResponse").innerText = response;
+        e.target.value = "";
+    }
+}
+
+</script>
+
+</body>
+</html>
